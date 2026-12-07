@@ -3,10 +3,21 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>IRPIN CITY BIRDS | Ornithological Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Живий орнітологічний центр Ірпеня: останні спостереження птахів з iNaturalist, охоронні статуси МСОП, погода та активність видів Ірпеня, Києва й Київської області.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Irpin City Birds — Орнітологічний центр Ірпеня">
+    <meta property="og:description" content="Птахи Ірпеня, Києва та області в реальному часі: спостереження iNaturalist, статуси МСОП, погода.">
+    <meta property="og:url" content="https://lavandaaudit.github.io/Irpin.city.birds/">
+    <meta property="og:locale" content="uk_UA">
+    <link rel="canonical" href="https://lavandaaudit.github.io/Irpin.city.birds/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23000000'/%3E%3Ctext%20x='32'%20y='42'%20font-size='36'%20text-anchor='middle'%3E%F0%9F%90%A6%3C/text%3E%3C/svg%3E">
+    <title>Irpin City Birds — Орнітологічний центр Ірпеня</title>
     <link
-        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -17,7 +28,7 @@
             --c-inat: #74ac00;
             --c-red: #ef4444;
             --text: #f0f6fc;
-            --text-dim: #8b949e;
+            --text-dim: #9aa4b2;
             --accent: #58a6ff;
             --glass: blur(40px);
             --sidebar-w: 360px;
@@ -79,6 +90,7 @@
             padding: 8px 16px;
             border-radius: 4px;
             border: 1px solid var(--border);
+            white-space: nowrap;
         }
 
         main {
@@ -89,6 +101,17 @@
             background: #000;
         }
 
+        /* Фон-градієнт: видно до завантаження відео і якщо відео недоступне */
+        .bg-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(1200px 800px at 80% -10%, rgba(116, 172, 0, 0.10), transparent 60%),
+                radial-gradient(900px 700px at -10% 110%, rgba(88, 166, 255, 0.10), transparent 60%),
+                linear-gradient(140deg, #050806 0%, #0a0f14 45%, #0b0703 100%);
+        }
+
         #video-bg {
             position: absolute;
             top: 0;
@@ -96,7 +119,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            z-index: 0;
+            z-index: 1;
         }
 
         .ui-layer {
@@ -144,7 +167,7 @@
         }
 
         .title {
-            font-size: 0.65rem;
+            font-size: 0.7rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1.5px;
@@ -203,6 +226,13 @@
             background: rgba(255, 255, 255, 0.05);
         }
 
+        .card:focus-visible,
+        .rtab:focus-visible,
+        .top-species-item:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
         .card-img {
             width: 50px;
             height: 50px;
@@ -225,7 +255,7 @@
         }
 
         .card-meta {
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             color: var(--text-dim);
             display: flex;
             align-items: center;
@@ -275,14 +305,14 @@
         }
 
         .stat-lab {
-            font-size: 0.55rem;
+            font-size: 0.68rem;
             text-transform: uppercase;
             color: var(--text-dim);
             margin-top: 3px;
             line-height: 1.3;
         }
 
-        /* Region selector tabs */
+        /* Вкладки зон */
         .region-tabs {
             display: flex;
             gap: 6px;
@@ -291,9 +321,9 @@
 
         .rtab {
             flex: 1;
-            padding: 5px 8px;
+            padding: 6px 8px;
             border-radius: 6px;
-            font-size: 0.6rem;
+            font-size: 0.68rem;
             font-weight: 800;
             text-transform: uppercase;
             text-align: center;
@@ -310,7 +340,7 @@
             color: var(--accent);
         }
 
-        /* Oblast Top Species */
+        /* Топ видів області */
         .top-species-item {
             display: flex;
             align-items: center;
@@ -329,41 +359,6 @@
             background: rgba(255, 152, 0, 0.05);
         }
 
-        .top-rank {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            color: var(--c-birds);
-            font-weight: 700;
-            min-width: 18px;
-        }
-
-        .top-species-img {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-            object-fit: cover;
-            border: 1px solid var(--border);
-        }
-
-        .top-species-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .top-species-name {
-            font-size: 0.75rem;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .top-species-count {
-            font-size: 0.6rem;
-            color: var(--text-dim);
-        }
-
-        /* Oblast progress bar */
         .obl-bar-wrap {
             margin-bottom: 8px;
         }
@@ -371,7 +366,7 @@
         .obl-bar-label {
             display: flex;
             justify-content: space-between;
-            font-size: 0.65rem;
+            font-size: 0.72rem;
             margin-bottom: 3px;
             color: var(--text-dim);
         }
@@ -426,13 +421,17 @@
         .close-dive {
             cursor: pointer;
             color: var(--text-dim);
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             font-weight: 800;
             text-transform: uppercase;
             margin-bottom: 15px;
             display: flex;
             align-items: center;
             gap: 5px;
+        }
+
+        .close-dive:hover {
+            color: var(--text);
         }
 
         .dive-img {
@@ -458,13 +457,13 @@
         }
 
         .dive-text {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             line-height: 1.6;
             color: var(--text-dim);
         }
 
         .badge {
-            font-size: 0.6rem;
+            font-size: 0.65rem;
             font-weight: 800;
             padding: 2px 6px;
             border-radius: 4px;
@@ -492,8 +491,17 @@
             border: 1px solid rgba(116, 172, 0, 0.2);
         }
 
+        .dive-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .dive-link:hover {
+            background: rgba(88, 166, 255, 0.35);
+        }
+
         .dive-section-title {
-            font-size: 0.6rem;
+            font-size: 0.65rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1.5px;
@@ -524,6 +532,7 @@
             height: 36px;
             border-radius: 6px;
             object-fit: cover;
+            flex-shrink: 0;
         }
 
         .dive-obs-info {
@@ -532,7 +541,7 @@
         }
 
         .dive-obs-loc {
-            font-size: 0.65rem;
+            font-size: 0.72rem;
             color: var(--text-dim);
             white-space: nowrap;
             overflow: hidden;
@@ -540,7 +549,7 @@
         }
 
         .dive-obs-date {
-            font-size: 0.6rem;
+            font-size: 0.68rem;
             color: var(--text-dim);
             font-family: 'JetBrains Mono', monospace;
         }
@@ -548,7 +557,7 @@
         .a-row {
             display: flex;
             justify-content: space-between;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             margin-bottom: 10px;
         }
 
@@ -567,13 +576,55 @@
         }
 
         .source-tag {
-            font-size: 0.55rem;
+            font-size: 0.65rem;
             font-family: 'JetBrains Mono', monospace;
             color: var(--c-inat);
             padding: 1px 5px;
             border-radius: 3px;
             border: 1px solid rgba(116, 172, 0, 0.3);
             background: rgba(116, 172, 0, 0.08);
+        }
+
+        .src-line {
+            margin-top: 10px;
+            font-size: 0.65rem;
+            opacity: 0.8;
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+        }
+
+        /* Стани ленти: завантаження / помилка */
+        .load-box {
+            padding: 20px;
+            color: var(--text-dim);
+            font-size: 0.78rem;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .err-box {
+            text-align: center;
+            padding: 18px 10px;
+            color: var(--c-red);
+            font-size: 0.78rem;
+            line-height: 1.7;
+        }
+
+        .retry-btn {
+            margin-top: 8px;
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--c-red);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+        }
+
+        .retry-btn:hover {
+            background: rgba(239, 68, 68, 0.28);
         }
 
         .loader-dots {
@@ -608,6 +659,21 @@
 
             40% {
                 opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .loader-dots span {
+                animation: none;
+                opacity: 0.7;
+            }
+
+            .a-fill,
+            .obl-bar-fill,
+            #deep-dive,
+            .card,
+            .rtab {
+                transition: none;
             }
         }
 
@@ -648,53 +714,49 @@
     <header>
         <div style="display:flex; align-items:baseline; flex-wrap:wrap; gap:8px;">
             <div class="logo-main">Irpin City Birds</div>
-            <div class="logo-sub">Ornithological Intelligence Hub</div>
+            <div class="logo-sub">Орнітологічний центр Ірпеня</div>
         </div>
-        <div class="time-box" id="time">00:00:00</div>
+        <div class="time-box" id="time">--:--:-- Київ</div>
     </header>
 
     <main>
+        <div class="bg-fallback"></div>
         <video id="video-bg" autoplay muted playsinline></video>
 
         <div class="ui-layer">
-            <!-- ===== LEFT PANEL: Live Feed + Irpin Local ===== -->
+            <!-- ===== ЛІВА ПАНЕЛЬ: Жива лента ===== -->
             <div class="side-col">
                 <div class="glass" style="flex-shrink:0;">
                     <div class="title"><span class="title-dot" style="background:var(--c-inat);"></span>Активність —
                         Ірпінь (15 км)</div>
 
-                    <!-- Zone tabs -->
-                    <div class="region-tabs">
-                        <div class="rtab active" id="tab-irpin" onclick="switchTab('irpin')">📍 Ірпінь</div>
-                        <div class="rtab" id="tab-kyiv" onclick="switchTab('kyiv')">🏙️ Київ</div>
-                        <div class="rtab" id="tab-oblast" onclick="switchTab('oblast')">🗺️ Область</div>
+                    <div class="region-tabs" role="tablist" aria-label="Зона спостереження">
+                        <div class="rtab active" id="tab-irpin" role="tab">📍 Ірпінь</div>
+                        <div class="rtab" id="tab-kyiv" role="tab">🏙️ Київ</div>
+                        <div class="rtab" id="tab-oblast" role="tab">🗺️ Область</div>
                     </div>
 
-                    <div id="feed"></div>
-                    <div id="feed-loader" style="text-align:center; padding:12px 0; display:none;">
-                        <div class="loader-dots"><span></span><span></span><span></span></div>
-                    </div>
+                    <div id="feed" aria-live="polite"></div>
                 </div>
             </div>
 
-            <!-- ===== RIGHT PANEL: Stats & Analytics ===== -->
+            <!-- ===== ПРАВА ПАНЕЛЬ: Метрики й аналітика ===== -->
             <div class="side-col">
 
-                <!-- Metrics block -->
+                <!-- Метрики -->
                 <div class="glass">
-                    <div class="title"><span class="title-dot" style="background:var(--accent);"></span>Metrics
-                        Analytics (Local)</div>
+                    <div class="title"><span class="title-dot" style="background:var(--accent);"></span>Метрики —
+                        аналітика</div>
                     <div class="stat-grid">
                         <div class="stat-box">
                             <span class="stat-val orange" id="c-total">0</span>
-                            <div class="stat-lab">Видів<br>Ірпінь</div>
+                            <div class="stat-lab" id="c-total-lab">Видів<br>Ірпінь</div>
                         </div>
                         <div class="stat-box">
-                            <span class="stat-val" id="c-threat">0</span>
-                            <div class="stat-lab">Статус<br>Загрози</div>
+                            <span class="stat-val red" id="c-threat">0</span>
+                            <div class="stat-lab">Загрозливі<br>види (МСОП)</div>
                         </div>
                     </div>
-                    <!-- Oblast-wide metrics -->
                     <div class="stat-grid-3">
                         <div class="stat-box">
                             <span class="stat-val green" id="c-oblast-species">—</span>
@@ -711,14 +773,14 @@
                     </div>
                 </div>
 
-                <!-- IUCN breakdown -->
+                <!-- IUCN -->
                 <div class="glass">
                     <div class="title"><span class="title-dot" style="background:var(--c-red);"></span>Популяційний
-                        Пульс (IUCN)</div>
+                        Пульс (МСОП)</div>
                     <div id="stat-taxa"></div>
                 </div>
 
-                <!-- Top Species Oblast -->
+                <!-- Топ видів області -->
                 <div class="glass">
                     <div class="title"><span class="title-dot" style="background:var(--c-birds);"></span>Топ Видів —
                         Київська Область</div>
@@ -729,32 +791,37 @@
                     </div>
                 </div>
 
-                <!-- Weather + Node Status -->
+                <!-- Погода -->
                 <div class="glass">
-                    <div class="title"><span class="title-dot" style="background:#a855f7;"></span>Weather Sync Irpin
+                    <div class="title"><span class="title-dot" style="background:#a855f7;"></span>Погода — Ірпінь
                     </div>
-                    <div id="weather-info" style="font-size:0.75rem; line-height:1.8;">Завантаження...</div>
+                    <div id="weather-info" style="font-size:0.78rem; line-height:1.8;">Завантаження...</div>
                 </div>
 
+                <!-- Статус вузлів -->
                 <div class="glass">
-                    <div class="title">Real-Time Node Status</div>
-                    <div style="font-size:0.65rem; color:var(--text-dim); line-height:1.8;">
-                        Irpin Node: <b style="color:var(--text)">50.51°N, 30.24°E · r=15km</b><br>
-                        Kyiv Node: <b style="color:var(--text)">50.45°N, 30.52°E · r=20km</b><br>
-                        Oblast Node: <b style="color:var(--text)">50.45°N, 30.52°E · r=80km</b><br>
-                        API: <span style="color:var(--c-inat)">● iNaturalist v1</span><br>
-                        Status: <span style="color:var(--c-inat)">● Connected</span>
+                    <div class="title">Статус Вузлів</div>
+                    <div style="font-size:0.72rem; color:var(--text-dim); line-height:1.9;">
+                        Irpin Node: <b style="color:var(--text)">50.51°N, 30.24°E · r=15 км</b><br>
+                        Kyiv Node: <b style="color:var(--text)">50.45°N, 30.52°E · r=20 км</b><br>
+                        Oblast Node: <b style="color:var(--text)">50.45°N, 30.52°E · r=80 км</b><br>
+                        API: <span style="color:var(--c-inat)">● iNaturalist v1</span> · <span id="api-status"
+                            style="font-weight:700">…</span><br>
+                        <span id="upd-stamp">Оновлення…</span>
+                        <div class="src-line">Джерела: iNaturalist (CC) · Open-Meteo · Вікіпедія</div>
                     </div>
                 </div>
             </div>
 
-            <!-- ===== Deep Dive Panel ===== -->
-            <div id="deep-dive">
-                <div class="close-dive" onclick="closeDive()">✕ Назад</div>
-                <img id="dive-img" class="dive-img" src="" alt="">
+            <!-- ===== Deep Dive Панель ===== -->
+            <div id="deep-dive" role="dialog" aria-label="Деталі виду">
+                <div class="close-dive" aria-hidden="true">✕ Назад</div>
+                <img id="dive-img" class="dive-img" src="" alt="Фото виду">
                 <h2 id="dive-name" class="dive-name"></h2>
                 <div id="dive-sci" class="dive-sci"></div>
                 <div id="dive-badges"></div>
+                <a id="dive-wiki-link" class="badge badge-trans dive-link" target="_blank" rel="noopener"
+                    style="display:none">Вікіпедія ↗</a>
                 <div id="dive-text" class="dive-text"></div>
                 <div id="dive-obs-section"></div>
             </div>
@@ -762,371 +829,599 @@
     </main>
 
     <script>
-        const state = {
-            irpin: [],
-            kyiv: [],
-            oblast: [],
-            activeTab: 'irpin',
-            vIndex: 1,
-            vTotal: 10,
-            TAXA_COLORS: {
-                'LC': '#58a6ff', 'NT': '#a855f7', 'VU': '#ff9800',
-                'EN': '#ef4444', 'CR': '#b91c1c', 'DD': '#6b7280', 'Normal': '#ff9800'
-            }
-        };
+        'use strict';
 
-        // ─── INIT ───────────────────────────────────────────────────
-        function init() {
-            setupVideo();
-            setInterval(() => {
-                document.getElementById('time').innerText = new Date().toLocaleTimeString('uk-UA');
-            }, 1000);
+        /* ═══════════ КОНСТАНТИ ═══════════ */
+        const CACHE_KEY = 'icb-cache-v2';
+        const CACHE_TTL = 10 * 60 * 1000;   // кеш живе 10 хвилин
+        const REFRESH_MS = 5 * 60 * 1000;   // оновлення даних раз на 5 хв, лише коли вкладка активна
 
-            // Fetch all three zones in parallel
-            fetchZone('irpin');
-            fetchZone('kyiv');
-            fetchZoneOblast();
-            fetchWeather();
-
-            setInterval(() => {
-                fetchZone('irpin');
-                fetchZone('kyiv');
-                fetchZoneOblast();
-                fetchWeather();
-            }, 300000); // refresh every 5 min
-        }
-
-        // ─── VIDEO SETUP ─────────────────────────────────────────────
-        function setupVideo() {
-            const video = document.getElementById('video-bg');
-            state.vIndex = 1;
-
-            const setVideoSource = () => {
-                video.src = `${state.vIndex}.mp4`;
-                video.play().catch(e => {
-                    // Fallback: play on first user interaction if blocked by browser
-                    const startPlayback = () => {
-                        video.play().catch(err => { });
-                        document.removeEventListener('click', startPlayback);
-                    };
-                    document.addEventListener('click', startPlayback);
-                });
-            };
-
-            setVideoSource();
-
-            video.onended = () => {
-                state.vIndex = (state.vIndex % state.vTotal) + 1;
-                setVideoSource();
-            };
-
-            video.onerror = () => {
-                // Skip missing files almost instantly (10ms delay to prevent recursion lock)
-                setTimeout(() => {
-                    state.vIndex = (state.vIndex % state.vTotal) + 1;
-                    setVideoSource();
-                }, 10);
-            };
-        }
-
-        // ─── FETCH ZONE DATA ─────────────────────────────────────────
         const ZONES = {
             irpin: { lat: 50.51, lng: 30.24, radius: 15, label: 'Ірпінь' },
-            kyiv: { lat: 50.45, lng: 30.52, radius: 20, label: 'Київ' },
+            kyiv: { lat: 50.45, lng: 30.52, radius: 20, label: 'Київ' }
         };
 
-        async function fetchZone(zone) {
-            const z = ZONES[zone];
-            try {
-                const res = await fetch(
-                    `https://api.inaturalist.org/v1/observations?taxon_id=3&lat=${z.lat}&lng=${z.lng}&radius=${z.radius}&per_page=100&order=desc&order_by=created_at&quality_grade=research`
-                );
-                const json = await res.json();
-                state[zone] = parseObs(json.results || []);
-                if (state.activeTab === zone) renderFeed();
-                updateMetrics();
-            } catch (e) {
-                console.warn(`Zone ${zone} fetch error`, e);
+        /* Відео в ротації. 8.mp4 — точний дублікат 6.mp4, виключено з циклу */
+        const VIDEOS = [1, 2, 3, 4, 5, 6, 7, 9, 10];
+
+        /* Локальний SVG-плейсхолдер: жодних зовнішніх сервісів, ніколи не «помре» */
+        const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150">' +
+            '<rect width="150" height="150" rx="18" fill="#0d1117"/>' +
+            '<text x="75" y="88" font-size="58" text-anchor="middle">\u{1F426}</text></svg>'
+        );
+
+        const TAB_LABELS = { irpin: '📍 Ірпінь', kyiv: '🏙️ Київ', oblast: '🗺️ Область' };
+
+        const state = {
+            irpin: [], kyiv: [], oblast: [],
+            topSpecies: [],
+            oblastTotals: { species: null, obs: null },
+            activeTab: 'irpin',
+            vIndex: 0,
+            fetchErrors: { irpin: false, kyiv: false, oblast: false },
+            liveOk: false,        // був хоч один успішний запит у цій сесії
+            cacheLoaded: false,   // піднялись із локального кешу
+            lastUpdate: null,
+            TAXA_COLORS: {
+                LC: '#58a6ff', NT: '#a855f7', VU: '#ff9800',
+                EN: '#ef4444', CR: '#b91c1c', DD: '#6b7280', NE: '#6b7280'
+            },
+            TAXA_LABELS: {
+                LC: 'Найменший ризик', NT: 'Близько до загрози', VU: 'Уразливий',
+                EN: 'Зникаючий', CR: 'На межі зникнення', DD: 'Недостатньо даних', NE: 'Не оцінений'
             }
+        };
+
+        /* ═══════════ УТИЛІТИ ═══════════ */
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
         }
 
-        // Oblast: wider coverage, grab top species by count
-        async function fetchZoneOblast() {
-            try {
-                // Species endpoint – returns top species by observation count in Kyiv Oblast
-                const resSpecies = await fetch(
-                    `https://api.inaturalist.org/v1/observations/species_counts?taxon_id=3&lat=50.45&lng=30.52&radius=80&per_page=20`
-                );
-                const jsSpecies = await resSpecies.json();
-
-                // Total observations count for the oblast
-                const resCount = await fetch(
-                    `https://api.inaturalist.org/v1/observations?taxon_id=3&lat=50.45&lng=30.52&radius=80&per_page=1`
-                );
-                const jsCount = await resCount.json();
-
-                const totalObs = jsCount.total_results || 0;
-                const topSpecies = (jsSpecies.results || []).map(r => ({
-                    id: r.taxon.id,
-                    name: r.taxon.preferred_common_name || r.taxon.name,
-                    sci: r.taxon.name,
-                    count: r.count,
-                    img: r.taxon.default_photo ? r.taxon.default_photo.square_url : null,
-                    iucn: r.taxon.conservation_status ? r.taxon.conservation_status.status_name : 'LC'
-                }));
-
-                document.getElementById('c-oblast-obs').innerText = totalObs >= 1000
-                    ? (totalObs / 1000).toFixed(1) + 'k' : totalObs;
-                document.getElementById('c-oblast-species').innerText = jsSpecies.total_results || topSpecies.length;
-
-                renderTopSpecies(topSpecies);
-
-                // Also add oblast general feed to state
-                const resFeed = await fetch(
-                    `https://api.inaturalist.org/v1/observations?taxon_id=3&lat=50.45&lng=30.52&radius=80&per_page=80&order=desc&order_by=created_at&quality_grade=research`
-                );
-                const jsFeed = await resFeed.json();
-                state.oblast = parseObs(jsFeed.results || []);
-                if (state.activeTab === 'oblast') renderFeed();
-                updateMetrics();
-
-            } catch (e) {
-                console.warn('Oblast fetch error', e);
-                document.getElementById('top-species-list').innerHTML =
-                    '<div style="color:var(--text-dim); font-size:0.7rem; text-align:center;">Дані недоступні</div>';
-            }
+        function fmtDate(o) {
+            const d = o.observed_on || o.created_at;
+            return d ? String(d).slice(0, 10) : '—';
         }
 
+        function cleanLoc(loc) {
+            if (!loc) return 'Київська область';
+            const low = String(loc).toLowerCase();
+            if (low.includes('требованию') || low.includes('obscured') || low.includes('reported as')) {
+                return 'Локація прихована (рідкий вид)';   // iNat приховує координати рідких птахів
+            }
+            const parts = String(loc).split(',').map(s => s.trim())
+                .filter(p => p && !/^\d{5}$/.test(p));   // прибрати поштові індекси
+            return parts.length ? parts.join(', ') : 'Київська область';
+        }
+
+        function spKey(o) { return o.taxon_id != null ? 't' + o.taxon_id : 'n:' + o.name; }
+
+        function uniqueSpecies(arr) {
+            const m = new Map();
+            arr.forEach(o => { if (!m.has(spKey(o))) m.set(spKey(o), o); });
+            return Array.from(m.values());
+        }
+
+        function iucnColor(code) { return state.TAXA_COLORS[code] || '#6b7280'; }
+
+        /* iNat повертає статуси в нижньому регістрі і різними форматами ('vu', 'vulnerable') —
+           нормалізуємо до коду МСОП верхнім регістром */
+        function normIucn(raw) {
+            if (!raw) return 'NE';
+            const s = String(raw).trim().toUpperCase();
+            const MAP = {
+                'LEAST CONCERN': 'LC', 'NEAR THREATENED': 'NT', 'VULNERABLE': 'VU',
+                'ENDANGERED': 'EN', 'CRITICALLY ENDANGERED': 'CR',
+                'DATA DEFICIENT': 'DD', 'NOT EVALUATED': 'NE',
+                'EXTINCT': 'EX', 'EXTINCT IN THE WILD': 'EW'
+            };
+            return MAP[s] || s;
+        }
+
+        function fmtCompact(n) { return n != null && n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n); }
+
+        function kyivTime(d) {
+            return new Intl.DateTimeFormat('uk-UA', {
+                timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            }).format(d);
+        }
+
+        /* ═══════════ ПАРСИНГ ═══════════ */
         function parseObs(results) {
-            return results.map(o => ({
+            return (results || []).filter(Boolean).map(o => ({
                 id: o.id,
-                name: o.taxon ? (o.taxon.preferred_common_name || o.taxon.name) : 'Невідомий птах',
+                taxon_id: o.taxon ? o.taxon.id : null,
+                name: o.taxon ? (o.taxon.preferred_common_name || o.taxon.name) : 'Невизначений птах',
                 sci: o.taxon ? o.taxon.name : '',
-                img: (o.photos && o.photos[0])
-                    ? o.photos[0].url.replace('square', 'medium')
-                    : 'https://via.placeholder.com/150/111/fff?text=iNat',
-                thumb: (o.photos && o.photos[0]) ? o.photos[0].url : null,
-                loc: o.place_guess || 'Київська область',
-                date: o.observed_on || o.created_at ? (o.observed_on || o.created_at.slice(0, 10)) : '—',
-                iucn: (o.taxon && o.taxon.conservation_status) ? o.taxon.conservation_status.status : 'LC',
-                allPhotos: (o.photos || []).map(p => p.url.replace('square', 'medium')),
-                obscured: o.obscured,
-                quality: o.quality_grade,
+                img: (o.photos && o.photos[0]) ? o.photos[0].url.replace('square', 'medium') : '',
+                loc: cleanLoc(o.place_guess),
+                date: fmtDate(o),
+                iucn: normIucn((o.taxon && o.taxon.conservation_status) ? o.taxon.conservation_status.status : null),
                 user: o.user ? o.user.login : '—'
             }));
         }
 
-        // ─── TAB SWITCH ──────────────────────────────────────────────
-        function switchTab(zone) {
-            state.activeTab = zone;
-            ['irpin', 'kyiv', 'oblast'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.toggle('active', t === zone);
-            });
-            renderFeed();
+        /* ═══════════ ЗАВАНТАЖЕННЯ ДАНИХ ═══════════ */
+        async function fetchZone(zone) {
+            const z = ZONES[zone];
+            try {
+                const res = await fetch(
+                    `https://api.inaturalist.org/v1/observations?taxon_id=3&lat=${z.lat}&lng=${z.lng}&radius=${z.radius}&per_page=100&order=desc&order_by=created_at&quality_grade=research&locale=uk`
+                );
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const json = await res.json();
+                state[zone] = parseObs(json.results || []);
+                state.fetchErrors[zone] = false;
+                state.liveOk = true;
+                state.lastUpdate = new Date();
+            } catch (e) {
+                console.warn('Zone ' + zone + ' fetch error', e);
+                state.fetchErrors[zone] = true;
+            }
+            updateTabBadges();
+            updateMetrics();
+            updateStatus();
+            if (state.activeTab === zone) renderFeed();
+            saveCache();
         }
 
-        // ─── RENDER FEED ─────────────────────────────────────────────
+        async function fetchZoneOblast() {
+            try {
+                const base = 'https://api.inaturalist.org/v1';
+                const geo = 'taxon_id=3&lat=50.45&lng=30.52&radius=80';
+                const [resSpecies, resCount, resFeed] = await Promise.all([
+                    fetch(`${base}/observations/species_counts?${geo}&per_page=20&locale=uk`),
+                    fetch(`${base}/observations?${geo}&per_page=1`),
+                    fetch(`${base}/observations?${geo}&per_page=80&order=desc&order_by=created_at&quality_grade=research&locale=uk`)
+                ]);
+                if (!resSpecies.ok || !resCount.ok || !resFeed.ok) throw new Error('HTTP ' + resSpecies.status);
+                const jsSpecies = await resSpecies.json();
+                const jsCount = await resCount.json();
+                const jsFeed = await resFeed.json();
+
+                state.oblastTotals = {
+                    species: jsSpecies.total_results || (jsSpecies.results || []).length,
+                    obs: jsCount.total_results || 0
+                };
+                state.topSpecies = (jsSpecies.results || []).map(r => ({
+                    id: r.taxon ? r.taxon.id : null,
+                    name: r.taxon ? (r.taxon.preferred_common_name || r.taxon.name) : '—',
+                    count: r.count,
+                    iucn: normIucn((r.taxon && r.taxon.conservation_status) ? r.taxon.conservation_status.status : null)
+                }));
+                state.oblast = parseObs(jsFeed.results || []);
+                state.fetchErrors.oblast = false;
+                state.liveOk = true;
+                state.lastUpdate = new Date();
+
+                document.getElementById('c-oblast-obs').innerText = fmtCompact(state.oblastTotals.obs);
+                document.getElementById('c-oblast-species').innerText = state.oblastTotals.species;
+                renderTopSpecies();
+            } catch (e) {
+                console.warn('Oblast fetch error', e);
+                state.fetchErrors.oblast = true;
+                if (!state.topSpecies.length) {
+                    document.getElementById('top-species-list').innerHTML =
+                        '<div class="err-box">Топ видів: дані недоступні</div>';
+                }
+            }
+            updateTabBadges();
+            updateMetrics();
+            updateStatus();
+            if (state.activeTab === 'oblast') renderFeed();
+            saveCache();
+        }
+
+        /* ═══════════ РЕНДЕР ЛЕНТИ ═══════════ */
         function renderFeed() {
             const feed = document.getElementById('feed');
-            const data = state[state.activeTab];
+            const data = state[state.activeTab] || [];
+            const zoneLabel = state.activeTab === 'irpin' ? 'Ірпінь'
+                : state.activeTab === 'kyiv' ? 'Київ' : 'Київська область';
 
-            if (!data || data.length === 0) {
-                feed.innerHTML = `<div style="padding:20px; color:var(--text-dim); font-size:0.75rem; text-align:center;">
-                Сканування бази даних...<br>
-                <div class="loader-dots" style="margin-top:8px; justify-content:center;"><span></span><span></span><span></span></div>
-            </div>`;
+            if (state.fetchErrors[state.activeTab] && data.length === 0) {
+                feed.innerHTML = `<div class="err-box">⚠️ Не вдалося отримати дані з iNaturalist.<br>
+                    <button class="retry-btn" onclick="refreshAll()">Повторити</button></div>`;
+                return;
+            }
+            if (!data.length) {
+                feed.innerHTML = `<div class="load-box">Отримання даних…<br>
+                    <div class="loader-dots" style="margin-top:8px; justify-content:center;"><span></span><span></span><span></span></div></div>`;
                 return;
             }
 
-            // Unique by species
-            const speciesMap = new Map();
-            data.forEach(d => { if (!speciesMap.has(d.sci)) speciesMap.set(d.sci, d); });
-            const list = Array.from(speciesMap.values());
-
+            const list = uniqueSpecies(data);
             document.getElementById('c-total').innerText = list.length;
+            document.getElementById('c-total-lab').innerHTML = 'Видів<br>' + zoneLabel;
 
-            // Count threats
             const threatened = list.filter(d => ['VU', 'EN', 'CR'].includes(d.iucn)).length;
             document.getElementById('c-threat').innerText = threatened;
 
             feed.innerHTML = '';
             list.forEach(d => {
-                const color = state.TAXA_COLORS[d.iucn] || state.TAXA_COLORS.Normal;
-                const isThreaten = ['VU', 'EN', 'CR'].includes(d.iucn);
+                const color = iucnColor(d.iucn);
+                const isThreat = ['VU', 'EN', 'CR'].includes(d.iucn);
                 const card = document.createElement('div');
                 card.className = 'card';
+                card.setAttribute('role', 'button');
+                card.tabIndex = 0;
+                card.setAttribute('aria-label', d.name + ' — відкрити деталі');
                 card.innerHTML = `
-                <div style="position:relative;">
-                    <img src="${d.img}" class="card-img" onerror="this.src='https://via.placeholder.com/50/111/888?text=🐦'">
-                    ${isThreaten ? '<div style="position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:var(--c-red);border-radius:50%;border:2px solid var(--panel);"></div>' : ''}
+                <div style="position:relative; flex-shrink:0;">
+                    <img class="card-img" alt="${esc(d.name)}" loading="lazy" decoding="async" width="50" height="50"
+                        src="${esc(d.img || PLACEHOLDER)}">
+                    ${isThreat ? '<div style="position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:var(--c-red);border-radius:50%;border:2px solid var(--panel);"></div>' : ''}
                 </div>
                 <div class="card-info">
-                    <div class="card-name">${d.name}</div>
+                    <div class="card-name">${esc(d.name)}</div>
                     <div class="card-meta">
                         <span style="color:${color}">●</span>
-                        <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${d.loc}</span>
-                        <span style="font-size:0.5rem;background:rgba(255,255,255,0.05);padding:2px 4px;border-radius:3px;flex-shrink:0;">${d.iucn}</span>
+                        <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(d.loc)}</span>
+                        <span style="font-size:0.62rem;background:rgba(255,255,255,0.06);padding:2px 4px;border-radius:3px;flex-shrink:0;"
+                            title="${esc(state.TAXA_LABELS[d.iucn] || '')}">${esc(d.iucn)}</span>
                     </div>
                     <div class="card-meta" style="margin-top:2px;">
                         <span class="source-tag">iNat</span>
-                        <span>${d.date}</span>
-                        <span>👤 ${d.user}</span>
+                        <span>${esc(d.date)}</span>
+                        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:90px;">👤 ${esc(d.user)}</span>
                     </div>
                 </div>`;
-                card.onclick = () => showDive(d);
+                const img = card.querySelector('img');
+                img.onerror = () => { img.onerror = null; img.src = PLACEHOLDER; };
+                const open = () => showDive(d);
+                card.addEventListener('click', open);
+                card.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+                });
                 feed.appendChild(card);
             });
 
-            updateIucnBars(data);
+            updateIucnBars(list);
         }
 
-        // ─── UPDATE IUCN BARS ────────────────────────────────────────
-        function updateIucnBars(data) {
+        function updateIucnBars(list) {
             const orders = {};
-            data.forEach(d => { orders[d.iucn] = (orders[d.iucn] || 0) + 1; });
-            const total = data.length;
+            list.forEach(d => { const k = d.iucn || 'NE'; orders[k] = (orders[k] || 0) + 1; });
+            const total = list.length || 1;
             document.getElementById('stat-taxa').innerHTML = Object.entries(orders)
                 .sort((a, b) => b[1] - a[1])
                 .map(([n, c]) => `
                 <div class="a-row">
-                    <span>IUCN <b>${n}</b></span>
+                    <span>${esc(state.TAXA_LABELS[n] || n)} <b style="color:${iucnColor(n)}">${esc(n)}</b></span>
                     <span>${c}</span>
                 </div>
-                <div class="a-bar"><div class="a-fill" style="width:${c / total * 100}%; background:${state.TAXA_COLORS[n] || '#fff'}"></div></div>
+                <div class="a-bar"><div class="a-fill" style="width:${(c / total * 100).toFixed(1)}%; background:${iucnColor(n)}"></div></div>
             `).join('');
         }
 
         function updateMetrics() {
-            // Kyiv species count
-            const kyivMap = new Map();
-            state.kyiv.forEach(d => { if (!kyivMap.has(d.sci)) kyivMap.set(d.sci, d); });
-            document.getElementById('c-kyiv-species').innerText = kyivMap.size || '—';
+            document.getElementById('c-kyiv-species').innerText =
+                state.kyiv.length ? uniqueSpecies(state.kyiv).length : '—';
         }
 
-        // ─── TOP SPECIES (OBLAST) ────────────────────────────────────
-        function renderTopSpecies(list) {
+        function updateTabBadges() {
+            ['irpin', 'kyiv', 'oblast'].forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                const n = state[t] && state[t].length ? uniqueSpecies(state[t]).length : null;
+                el.innerHTML = TAB_LABELS[t] + (n != null ? `<span style="opacity:.7"> · ${n}</span>` : '');
+            });
+        }
+
+        function updateStatus() {
+            const st = document.getElementById('api-status');
+            if (state.liveOk) { st.innerHTML = '● Онлайн'; st.style.color = 'var(--c-inat)'; }
+            else if (state.cacheLoaded) { st.innerHTML = '● Кеш'; st.style.color = 'var(--c-birds)'; }
+            else { st.innerHTML = '● Офлайн'; st.style.color = 'var(--c-red)'; }
+            document.getElementById('upd-stamp').innerText =
+                state.lastUpdate ? 'Оновлено: ' + kyivTime(state.lastUpdate) : 'Оновлення…';
+        }
+
+        /* ═══════════ ТОП ВИДІВ ОБЛАСТІ ═══════════ */
+        function renderTopSpecies() {
+            const list = state.topSpecies;
             if (!list.length) return;
             const max = list[0].count;
-            const el = document.getElementById('top-species-list');
-            el.innerHTML = list.slice(0, 8).map((s, i) => {
+            document.getElementById('top-species-list').innerHTML = list.slice(0, 8).map((s, i) => {
                 const color = i === 0 ? '#ff9800' : i === 1 ? '#8b949e' : i === 2 ? '#b87333' : 'var(--text-dim)';
-                const barColor = state.TAXA_COLORS[s.iucn] || state.TAXA_COLORS.Normal;
+                const barColor = iucnColor(s.iucn);
                 return `
             <div class="obl-bar-wrap">
                 <div class="obl-bar-label">
-                    <span>${i + 1}. ${s.name}</span>
-                    <span style="color:${color}; font-weight:700; font-family:'JetBrains Mono',mono;">${s.count}</span>
+                    <span>${i + 1}. ${esc(s.name)}</span>
+                    <span style="color:${color}; font-weight:700; font-family:'JetBrains Mono',monospace;">${s.count}</span>
                 </div>
                 <div class="obl-bar">
-                    <div class="obl-bar-fill" style="width:${s.count / max * 100}%; background:${barColor};"></div>
+                    <div class="obl-bar-fill" style="width:${(s.count / max * 100).toFixed(1)}%; background:${barColor};"></div>
                 </div>
             </div>`;
             }).join('');
         }
 
-        // ─── DEEP DIVE ───────────────────────────────────────────────
+        /* ═══════════ DEEP DIVE ═══════════ */
+        let diveSeq = 0; // захист від гонки швидких кліків
+
         async function showDive(d) {
+            const seq = ++diveSeq;
             const p = document.getElementById('deep-dive');
-            document.getElementById('dive-img').src = d.img;
+            const nameBase = String(d.name).split(' (')[0];
+            const sciBase = d.sci || nameBase;
+
+            const img = document.getElementById('dive-img');
+            img.src = d.img || PLACEHOLDER;
+            img.onerror = () => { img.onerror = null; img.src = PLACEHOLDER; };
+
             document.getElementById('dive-name').innerText = d.name;
-            document.getElementById('dive-sci').innerText = d.sci;
-            document.getElementById('dive-text').innerText = 'Завантаження наукової довідки...';
+            document.getElementById('dive-sci').innerText = d.sci || '';
+            document.getElementById('dive-text').innerText = 'Завантаження довідки…';
             document.getElementById('dive-obs-section').innerHTML = '';
 
-            const isThreaten = ['VU', 'EN', 'CR'].includes(d.iucn);
+            const isThreat = ['VU', 'EN', 'CR'].includes(d.iucn);
+            const stLabel = state.TAXA_LABELS[d.iucn] || d.iucn;
+            const natUrl = d.taxon_id
+                ? 'https://www.inaturalist.org/taxons/' + d.taxon_id
+                : 'https://www.inaturalist.org';
             document.getElementById('dive-badges').innerHTML = `
-            <span class="badge ${isThreaten ? 'badge-red' : 'badge-trans'}">IUCN: ${d.iucn}</span>
-            <span class="badge badge-green">iNaturalist</span>
-        `;
+                <span class="badge ${isThreat ? 'badge-red' : 'badge-trans'}" title="Статус МСОП">МСОП: ${esc(stLabel)}</span>
+                <span class="badge badge-green">iNaturalist</span>
+                <a class="badge badge-trans dive-link" target="_blank" rel="noopener" href="${natUrl}">iNat ↗</a>`;
+
+            const wikiLink = document.getElementById('dive-wiki-link');
+            wikiLink.style.display = 'none';
+            wikiLink.href = '#';
+
             p.classList.add('active');
 
-            // Fetch all observations of this species in region
+            /* Останні спостереження виду в області */
             try {
-                const obsRes = await fetch(
-                    `https://api.inaturalist.org/v1/observations?taxon_name=${encodeURIComponent(d.sci)}&lat=50.45&lng=30.52&radius=80&per_page=5&order=desc&order_by=created_at&photos=true`
-                );
-                const obsJson = await obsRes.json();
-                const obsSection = document.getElementById('dive-obs-section');
-                const recent = (obsJson.results || []).slice(0, 4);
-
-                if (recent.length > 0) {
-                    obsSection.innerHTML = `<div class="dive-section-title">🗺️ Останні спостереження — Київська обл.</div>
-                <div class="dive-obs-list">
-                ${recent.map(o => `
-                    <div class="dive-obs-item">
-                        <img class="dive-obs-img" src="${o.photos[0] ? o.photos[0].url : ''}" onerror="this.style.display='none'">
-                        <div class="dive-obs-info">
-                            <div class="dive-obs-loc">📍 ${o.place_guess || 'Київська область'}</div>
-                            <div class="dive-obs-date">📅 ${(o.observed_on || '').slice(0, 10)} · 👤 ${o.user ? o.user.login : '—'}</div>
-                        </div>
-                    </div>`).join('')}
-                </div>`;
-                }
-            } catch (e) { }
-
-            // Wikipedia info
-            try {
-                const w = await fetch(`https://uk.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(d.name.split(' (')[0])}`);
-                const j = await w.json();
-                if (j.extract) {
-                    document.getElementById('dive-text').innerText = j.extract;
-                } else {
-                    const en = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(d.sci)}`);
-                    const ej = await en.json();
-                    if (ej.extract) {
-                        const tr = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=uk&dt=t&q=${encodeURIComponent(ej.extract.substring(0, 500))}`);
-                        const tj = await tr.json();
-                        document.getElementById('dive-text').innerText = tj[0].map(x => x[0]).join('');
-                        document.getElementById('dive-badges').innerHTML +=
-                            `<span class="badge badge-trans">UA AI SYNC</span>`;
-                    } else {
-                        document.getElementById('dive-text').innerText = 'Опис синхронізується з базою даних.';
+                const q = d.taxon_id ? 'taxon_id=' + d.taxon_id
+                    : (d.sci ? 'taxon_name=' + encodeURIComponent(d.sci) : null);
+                if (q) {
+                    const r = await fetch(
+                        `https://api.inaturalist.org/v1/observations?${q}&lat=50.45&lng=30.52&radius=80&per_page=5&order=desc&order_by=created_at&photos=true&locale=uk`
+                    );
+                    const j = await r.json();
+                    if (seq !== diveSeq) return;
+                    const recent = (j.results || []).filter(o => o.photos && o.photos[0]).slice(0, 4);
+                    if (recent.length) {
+                        document.getElementById('dive-obs-section').innerHTML =
+                            `<div class="dive-section-title">🗺️ Останні спостереження — Київська обл.</div>
+                        <div class="dive-obs-list">
+                        ${recent.map(o => `
+                            <div class="dive-obs-item">
+                                <img class="dive-obs-img" loading="lazy" alt="" src="${esc(o.photos[0].url.replace('square', 'medium'))}">
+                                <div class="dive-obs-info">
+                                    <div class="dive-obs-loc">📍 ${esc(cleanLoc(o.place_guess))}</div>
+                                    <div class="dive-obs-date">📅 ${esc(fmtDate(o))} · 👤 ${esc(o.user ? o.user.login : '—')}</div>
+                                </div>
+                            </div>`).join('')}
+                        </div>`;
                     }
                 }
-            } catch (e) {
-                document.getElementById('dive-text').innerText = 'Вузол знань тимчасово офлайн.';
+            } catch (e) { /* спостереження — не критично */ }
+
+            /* Довідка Вікіпедія: uk(за назвою) → uk(за науковою) → en(за науковою).
+               Мертвий Google-переклад (client=gtx) видалено. */
+            let wiki = null, wikiLang = '';
+            try { wiki = await wikiSummary(nameBase, 'uk'); wikiLang = 'uk'; } catch (e) { }
+            if (seq !== diveSeq) return;
+            if (!wiki && d.sci) {
+                try { wiki = await wikiSummary(sciBase, 'uk'); wikiLang = 'uk'; } catch (e) { }
             }
+            if (seq !== diveSeq) return;
+            if (!wiki && d.sci) {
+                try { wiki = await wikiSummary(sciBase, 'en'); wikiLang = 'en'; } catch (e) { }
+            }
+            if (seq !== diveSeq) return;
+
+            const dt = document.getElementById('dive-text');
+            if (wiki) {
+                dt.innerText = (wikiLang === 'en' ? '[З англійської Вікіпедії] ' : '') + wiki.extract;
+                const wl = document.getElementById('dive-wiki-link');
+                wl.href = `https://${wikiLang}.wikipedia.org/wiki/${encodeURIComponent(wiki.title.replace(/ /g, '_'))}`;
+                wl.style.display = 'inline-block';
+            } else {
+                dt.innerText = 'Довідка Вікіпедії для цього виду поки відсутня. Більше інформації — на сторінці виду в iNaturalist.';
+            }
+        }
+
+        async function wikiSummary(title, lang) {
+            const r = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}?redirect=true`);
+            if (!r.ok) throw new Error('wiki ' + r.status);
+            const j = await r.json();
+            if (j.type === 'standard' && j.extract) return j;
+            throw new Error('no article');
         }
 
         function closeDive() {
             document.getElementById('deep-dive').classList.remove('active');
         }
 
-        // ─── WEATHER ─────────────────────────────────────────────────
+        /* ═══════════ ПОГОДА ═══════════ */
         async function fetchWeather() {
+            const el = document.getElementById('weather-info');
             try {
-                const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=50.51&longitude=30.24&current_weather=true&hourly=relative_humidity_2m,precipitation_probability&timezone=Europe/Kiev`);
+                const r = await fetch(
+                    'https://api.open-meteo.com/v1/forecast?latitude=50.51&longitude=30.24&current_weather=true&hourly=relative_humidity_2m,precipitation_probability&timezone=Europe%2FKyiv'
+                );
                 const data = await r.json();
                 const cw = data.current_weather;
-                const wDescription = {
+                const desc = {
                     0: 'Ясно ☀️', 1: 'Переважно ясно 🌤️', 2: 'Хмарно ⛅', 3: 'Похмуро ☁️',
-                    45: 'Туман 🌫️', 48: 'Крижаний туман 🌫️', 51: 'Мряка 🌦️',
-                    61: 'Дощ 🌧️', 71: 'Сніг ❄️', 95: 'Гроза ⛈️'
-                }[cw.weathercode] || `Код ${cw.weathercode}`;
+                    45: 'Туман 🌫️', 48: 'Крижаний туман 🌫️', 51: 'Мряка 🌦️', 53: 'Мряка 🌦️', 55: 'Сильна мряка 🌧️',
+                    61: 'Невеликий дощ 🌦️', 63: 'Дощ 🌧️', 65: 'Сильний дощ 🌧️', 66: 'Крижаний дощ 🌧️', 67: 'Крижаний дощ 🌧️',
+                    71: 'Невеликий сніг 🌨️', 73: 'Сніг ❄️', 75: 'Сильний сніг ❄️', 77: 'Снігові зерна 🌨️',
+                    80: 'Зливи 🌧️', 81: 'Зливи 🌧️', 82: 'Сильні зливи ⛈️', 85: 'Снігові заряди 🌨️', 86: 'Снігові заряди 🌨️',
+                    95: 'Гроза ⛈️', 96: 'Гроза з градом ⛈️', 99: 'Гроза з градом ⛈️'
+                }[cw.weathercode] || 'Код ' + cw.weathercode;
 
-                // Get current hour humidity
-                const now = new Date();
-                const hourIdx = now.getHours();
-                const humidity = data.hourly && data.hourly.relative_humidity_2m
-                    ? data.hourly.relative_humidity_2m[hourIdx] + '%'
-                    : '—';
-                const precipProb = data.hourly && data.hourly.precipitation_probability
-                    ? data.hourly.precipitation_probability[hourIdx] + '%'
-                    : '—';
+                /* Індекс години шукаємо за часом Києва в масиві hourly.time —
+                   без прив'язки до часової зони пристрою */
+                let humidity = '—', precipProb = '—';
+                if (data.hourly && data.hourly.time) {
+                    const nowKyiv = new Intl.DateTimeFormat('sv-SE', {
+                        timeZone: 'Europe/Kyiv', year: 'numeric', month: '2-digit',
+                        day: '2-digit', hour: '2-digit', hour12: false
+                    }).format(new Date()).replace(' ', 'T') + ':00';
+                    let idx = data.hourly.time.indexOf(nowKyiv);
+                    if (idx < 0) idx = 0;
+                    humidity = (data.hourly.relative_humidity_2m && data.hourly.relative_humidity_2m[idx] != null
+                        ? data.hourly.relative_humidity_2m[idx] : '—') + '%';
+                    precipProb = (data.hourly.precipitation_probability && data.hourly.precipitation_probability[idx] != null
+                        ? data.hourly.precipitation_probability[idx] : '—') + '%';
+                }
 
-                document.getElementById('weather-info').innerHTML = `
-                Стан: <span style="color:#fff">${wDescription}</span><br>
-                Температура: <span style="color:#fff">${cw.temperature}°C</span><br>
-                Вітер: <span style="color:#fff">${cw.windspeed} км/год</span><br>
-                Вологість: <span style="color:#fff">${humidity}</span><br>
-                Імов. опадів: <span style="color:${parseInt(precipProb) > 50 ? 'var(--c-red)' : 'var(--accent)'}">${precipProb}</span>
+                el.innerHTML = `
+                Стан: <span style="color:#fff">${esc(desc)}</span><br>
+                Температура: <span style="color:#fff">${esc(cw.temperature)}°C</span><br>
+                Вітер: <span style="color:#fff">${esc(cw.windspeed)} км/год</span><br>
+                Вологість: <span style="color:#fff">${esc(humidity)}</span><br>
+                Імов. опадів: <span style="color:${parseInt(precipProb) > 50 ? 'var(--c-red)' : 'var(--accent)'}">${esc(precipProb)}</span>
             `;
             } catch (e) {
-                document.getElementById('weather-info').innerText = 'Метеовузол офлайн.';
+                el.innerText = 'Метеодані тимчасово недоступні.';
             }
         }
 
-        window.onload = init;
+        /* ═══════════ КЕШ (localStorage) ═══════════ */
+        function saveCache() {
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify({
+                    ts: Date.now(),
+                    irpin: state.irpin, kyiv: state.kyiv, oblast: state.oblast,
+                    topSpecies: state.topSpecies, oblastTotals: state.oblastTotals,
+                    lastUpdate: state.lastUpdate ? state.lastUpdate.getTime() : null
+                }));
+            } catch (e) { /* приватний режим тощо */ }
+        }
+
+        function loadCache() {
+            try {
+                const raw = localStorage.getItem(CACHE_KEY);
+                if (!raw) return false;
+                const c = JSON.parse(raw);
+                if (!c || Date.now() - c.ts > CACHE_TTL) return false;
+                state.irpin = c.irpin || [];
+                state.kyiv = c.kyiv || [];
+                state.oblast = c.oblast || [];
+                state.topSpecies = c.topSpecies || [];
+                state.oblastTotals = c.oblastTotals || { species: null, obs: null };
+                state.lastUpdate = c.lastUpdate ? new Date(c.lastUpdate) : null;
+                state.cacheLoaded = true;
+
+                renderFeed();
+                updateMetrics();
+                updateTabBadges();
+                renderTopSpecies();
+                if (state.oblastTotals.species != null) {
+                    document.getElementById('c-oblast-species').innerText = state.oblastTotals.species;
+                    document.getElementById('c-oblast-obs').innerText = fmtCompact(state.oblastTotals.obs);
+                }
+                updateStatus();
+                return true;
+            } catch (e) { return false; }
+        }
+
+        /* ═══════════ ВІДЕО-ФОН ═══════════ */
+        function setupVideo() {
+            const video = document.getElementById('video-bg');
+            state.vIndex = Math.floor(Math.random() * VIDEOS.length); // випадковий старт
+            let errCount = 0;
+
+            video.addEventListener('playing', () => { errCount = 0; });
+
+            const playSrc = () => {
+                video.src = VIDEOS[state.vIndex] + '.mp4';
+                video.play().catch(() => {
+                    const start = () => {
+                        video.play().catch(() => { });
+                        document.removeEventListener('click', start);
+                    };
+                    document.addEventListener('click', start);
+                });
+            };
+
+            playSrc();
+
+            video.addEventListener('ended', () => {
+                state.vIndex = (state.vIndex + 1) % VIDEOS.length;
+                playSrc();
+            });
+
+            video.addEventListener('error', () => {
+                errCount++;
+                if (errCount >= VIDEOS.length) {
+                    video.style.display = 'none'; // лишається фон-градієнт
+                    return;
+                }
+                setTimeout(() => {
+                    state.vIndex = (state.vIndex + 1) % VIDEOS.length;
+                    playSrc();
+                }, 150);
+            });
+        }
+
+        /* ═══════════ ГОДИННИК (час Києва, не пристрою) ═══════════ */
+        function setupClock() {
+            const el = document.getElementById('time');
+            const tick = () => { el.innerText = kyivTime(new Date()) + ' Київ'; };
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        /* ═══════════ ВКЛАДКИ ═══════════ */
+        function switchTab(zone) {
+            state.activeTab = zone;
+            ['irpin', 'kyiv', 'oblast'].forEach(t =>
+                document.getElementById('tab-' + t).classList.toggle('active', t === zone));
+            updateTabBadges();
+            renderFeed();
+        }
+
+        function wireTabs() {
+            ['irpin', 'kyiv', 'oblast'].forEach(t => {
+                const el = document.getElementById('tab-' + t);
+                el.addEventListener('click', () => switchTab(t));
+                el.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTab(t); }
+                });
+            });
+            document.querySelector('.close-dive').addEventListener('click', closeDive);
+        }
+
+        /* ═══════════ ІНІЦІАЛІЗАЦІЯ ═══════════ */
+        async function refreshAll() {
+            await Promise.all([
+                fetchZone('irpin'),
+                fetchZone('kyiv'),
+                fetchZoneOblast(),
+                fetchWeather()
+            ]);
+        }
+
+        function init() {
+            setupVideo();
+            setupClock();
+            wireTabs();
+            loadCache();     // миттєве малювання з кешу, якщо є
+            refreshAll();    // потім свіжі дані
+
+            setInterval(() => {
+                if (document.visibilityState === 'visible') refreshAll();
+            }, REFRESH_MS);
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible' &&
+                    state.lastUpdate && Date.now() - state.lastUpdate.getTime() > REFRESH_MS) {
+                    refreshAll();
+                }
+            });
+
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDive(); });
+        }
+
+        window.addEventListener('load', init);
     </script>
 </body>
 
